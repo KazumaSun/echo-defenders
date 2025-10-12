@@ -23,6 +23,7 @@ profile.cov
 # Go workspace file
 go.work
 go.work.sum
+/app/tmp/
 
 # Web workspace file
 /web/node_modules/
