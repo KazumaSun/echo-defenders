@@ -24,6 +24,9 @@ profile.cov
 go.work
 go.work.sum
 
+# Web workspace file
+/web/node_modules/
+
 # env file
 .env
 

@@ -1,0 +1,18 @@
+FROM golang:1.25-alpine3.22
+
+RUN apk add --no-cache git
+
+WORKDIR /app
+
+# Air（ホットリロード）をインストール
+RUN go install github.com/air-verse/air@latest
+
+# 依存関係をキャッシュ
+COPY app/go.mod app/go.sum ./
+RUN go mod download
+
+COPY app/ .
+
+EXPOSE 8080
+
+CMD ["air", "-c", ".air.toml"]
